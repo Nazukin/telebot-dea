@@ -1,0 +1,22 @@
+{
+  "name": "telebot-dea",
+  "version": "0.1.0",
+  "description": "telegram bot dea afrizal",
+  "main": "main.js",
+  "scripts": {
+    "dev": "nodemon main.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "bot",
+    "cuybot",
+    "telegram",
+    "bot"
+  ],
+  "author": "Jihadi Wafa Al-Farisi",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "node-telegram-bot-api": "^0.66.0"
+  }
+}
