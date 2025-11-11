@@ -6,10 +6,25 @@ const token = process.env.TELEGRAM_BOT_TOKEN//JAGA BAIK-BAIK KARENA BISA REVOKE 
 const bot = new TelegramBot(token,{polling:true})
 
 //listener in general untuk setiap pesan
-bot.on("message",(data)=>{
-    if(data.text == "tes"){
-        bot.sendMessage(data.from.id,"tis")  //mengirim pesan membutuhkan ID pengguna dan pesan output
-    }else{
-        bot.sendMessage(data.from.id,"👍")
+bot.on("message",async(data)=>{
+    // if(data.text == "halo"){
+    //     bot.sendMessage(data.from.id,`Halo juga ${data.from.first_name}`)  //mengirim pesan membutuhkan ID pengguna dan pesan output
+    // }
+    if(data.text !== "!halo"){
+        const botProfile = await bot.getMe()
+        bot.sendMessage(data.from.id,`Halo, saya adalah ${botProfile.username} adakah yang bisa saya bantu?`)
     }
+})
+//listener sticker saja
+bot.on("sticker",(data)=>{
+    console.log(data)
+    bot.sendMessage(data.from.id,data.sticker.emoji) //mengambil emoji asli dari setiap custom emoji
+})
+//listener teks spesifik menggunakan regex
+bot.onText(/^!halo$/,(data)=>{
+    bot.sendMessage(data.from.id,"Halo juga sayang! 💖")
+})
+
+bot.onText(/^!follow(.+)/,(data,after)=>{ //(.+) mengambil kata-kata setelahnya dan dimasukan ke variabel after
+    bot.sendMessage(data.from.id,`Bot sudah menjadi pengikut anda, ${after[1]}`)
 })
