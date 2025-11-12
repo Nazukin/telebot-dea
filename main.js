@@ -28,3 +28,12 @@ bot.onText(/^!halo$/,(data)=>{
 bot.onText(/^!follow(.+)/,(data,after)=>{ //(.+) mengambil kata-kata setelahnya dan dimasukan ke variabel after
     bot.sendMessage(data.from.id,`Bot sudah menjadi pengikut anda, ${after[1]}`)
 })
+
+bot.onText(/!quote$/,async(data)=>{
+    //fetch quotes
+    const quoteEndpoint = "https://quotes.liupurnomo.com/api/quotes/random"
+    const apiCall = await fetch(quoteEndpoint)
+    const response = await apiCall.json()
+    const{text} = response.data
+    bot.sendMessage(data.from.id,`Quotes hari ini: ${text} `)
+})
