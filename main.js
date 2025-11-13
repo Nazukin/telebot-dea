@@ -28,12 +28,31 @@ bot.onText(/^!halo$/,(data)=>{
 bot.onText(/^!follow(.+)/,(data,after)=>{ //(.+) mengambil kata-kata setelahnya dan dimasukan ke variabel after
     bot.sendMessage(data.from.id,`Bot sudah menjadi pengikut anda, ${after[1]}`)
 })
-
+//listener quote
 bot.onText(/!quote$/,async(data)=>{
     //fetch quotes
     const quoteEndpoint = "https://quotes.liupurnomo.com/api/quotes/random"
-    const apiCall = await fetch(quoteEndpoint)
-    const response = await apiCall.json()
-    const{text} = response.data
-    bot.sendMessage(data.from.id,`Quotes hari ini: ${text} `)
+    try{
+        const apiCall = await fetch(quoteEndpoint)
+        const response = await apiCall.json()
+        const{text} = response.data
+        bot.sendMessage(data.from.id,`Quotes hari ini: ${text} `)
+    }catch(error){
+        bot.sendMessage(data.from.id,"maaf silahkan ulangi lagi 🙏")
+    }
+})
+//listener berita
+bot.onText(/!berita$/,async(data)=>{
+    const newsEndpoint = "https://jakpost.vercel.app/api/category/indonesia"
+    try{
+        const apiCall = await fetch(newsEndpoint)
+        const response = await apiCall.json()
+        for(let i = 0; i < 3; i++){
+            const news = response.posts[i]
+            console.log(news.title)
+        }
+        bot.sendMessage(data.from.id,"Berita hari ini:")
+    }catch(err){
+        console.log(err)
+    }
 })
