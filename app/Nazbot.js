@@ -9,7 +9,26 @@ class Nazbot extends TelegramBot{
             const checkCommand = Object.values(commands).some(keyword => keyword.test(data.text)) //validasi input dengan command yang sudah ada
             if(!checkCommand || data.sticker == false){
                 console.log("Invalid Command triggered by: " + data.from.username)
-                this.sendMessage(data.from.id,invalidCommand)
+                this.sendMessage(data.from.id,invalidCommand,{
+                    //membuat tombol untuk memunculkan bantuan
+                    reply_markup: {
+                        inline_keyboard: [
+                            [
+                                {
+                                    text: "Panduan Pengguna",
+                                    callback_data: "go_to_help"
+                                }
+                            ]
+                        ]
+                    }
+                })
+            }
+        })
+        //pemanggilan variabel helpText untuk 
+        this.on("callback_query",(callback)=>{
+            const callbackName = callback.data
+            if(callbackName == "go_to_help"){
+                this.sendMessage(callback.from.id,helpText)
             }
         })
     }

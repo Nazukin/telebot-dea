@@ -16,7 +16,7 @@ const main = () =>{
     nazbot.getIntroduction()
     //listener sticker saja
     nazbot.getHelp()
-    
+    //listener untuk list command yang  tersedia
     nazbot.getSticker()
     //listener teks spesifik menggunakan regex
     nazbot.getHello()
